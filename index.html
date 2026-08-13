@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/output.css">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/Sortable.min.js" defer></script>
+
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="flex h-svh w-full bg-primary-500 font-fredoka overflow-hidden">
+        <div class="flex grow flex-col">
+            <div
+                class="m-2 grow rounded-md border-4 border-primary-700/20 bg-[url(../imgs/450px-Exploradores_Argentinos_de_Don_Bosco.png)] bg-[40%_auto] bg-center bg-no-repeat brightness-50">
+            </div>
+            <div class="flex justify-between bg-secondary-500">
+                <span class="p-2 *:rounded-full *:bg-primary-800 *:p-1 whitespace-nowrap">
+                    <button>
+                        <svg class="inline size-10 text-tertiary-100" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            class="icon icon-tabler icons-tabler-outline icon-tabler-player-skip-back">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M20 5v14l-12 -7l12 -7" />
+                            <path d="M4 5l0 14" />
+                        </svg>
+                    </button>
+                    <button>
+                        <svg class="inline size-10 text-tertiary-100" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            class="icon icon-tabler icons-tabler-outline icon-tabler-player-skip-forward">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M4 5v14l12 -7l-12 -7" />
+                            <path d="M20 5l0 14" />
+                        </svg>
+                    </button>
+                </span>
+                <details id="details-drop" class="group relative flex h-full w-72 cursor-pointer items-center bg-secondary-600">
+                    <summary
+                        class="flex items-center size-full list-none gap-1 text-xl text-secondary-900 group-open:text-primary-200 px-2">
+                        <svg class="size-8" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            class="icon icon-tabler icons-tabler-outline icon-tabler-wave-sine">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path
+                                d="M21 12h-2c-.894 0 -1.662 -.857 -1.761 -2c-.296 -3.45 -.749 -6 -2.749 -6s-2.5 3.582 -2.5 8s-.5 8 -2.5 8s-2.452 -2.547 -2.749 -6c-.1 -1.147 -.867 -2 -1.763 -2h-2" />
+                        </svg>
+                        Reproductor
+                        <svg class="my-auto ms-auto transition-transform duration-100 group-open:rotate-180" fill="none"
+                            height="24" shape-rendering="geometricPrecision" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"
+                            width="24">
+                            <path d="M6 9l6 6 6-6"></path>
+                        </svg>
+                    </summary>
+                    <div id="drop-zone"
+                        class="absolute left-0 bottom-full h-72 w-full rounded-t-4xl space-y-3  bg-secondary-600 p-2 text-center text-secondary-400">
+                        Arrastrar musica aqui</div>
+                </details>
+            </div>
+        </div>
+        <div class="w-64 overflow-hidden bg-secondary-500 py-4">
+            <div class="divide-y divide-tertiary-200/50 border-y border-tertiary-200/50">
+                <details class="details-config group" open>
+                    <summary>
+                        <span>
+                            <svg class="inline align-sub text-secondary-800" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                                <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" />
+                                <path d="M10 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                                <path d="M12 16l0 -5l2 1" />
+                            </svg>
+                            Cancionero
+                        </span>
+                        <svg class="transition-transform duration-100 group-open:rotate-180" fill="none" height="24"
+                            shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24">
+                            <path d="M6 9l6 6 6-6"></path>
+                        </svg>
+                    </summary>
+                    <section class="mt-4 flex flex-col">
+                        <label for="search" class="ali mx-auto block rounded-2xl bg-secondary-400 p-2">
+                            <svg class="inline size-5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                            </svg>
+                            <input type="text" name="search" id="search" placeholder="Buscar canción"
+                                class="outline-none" />
+                        </label>
+                        <div id="drop-origin"
+                            class="flex max-h-[calc(100svh-220px)] w-full flex-col space-y-2 overflow-y-auto mask-y-from-90% mask-y-to-100% px-1 py-7">
+                            <article class="flex space-x-4 bg-secondary-700 bg-striped bg-size-[10px_10px] p-4">
+                                <svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M9 17v-13h10v13" />
+                                    <path d="M9 8h10" />
+                                </svg>
+                                <marquee onmouseover="this.stop()" onmouseout="this.start()">Lorem ipsum dolor sit amet,
+                                    consectetur adipisicing elit. Culpa, sequi deserunt sunt excepturi facere
+                                    repellendus suscipit autem eos aperiam asperiores quod aliquam maxime velit
+                                    provident nostrum fuga beatae? Deserunt, impedit.</marquee>
+                            </article>
+                            <article class="flex space-x-4 bg-secondary-700 bg-striped bg-size-[10px_10px] p-4">
+                                <svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M9 17v-13h10v13" />
+                                    <path d="M9 8h10" />
+                                </svg>
+                                <marquee onmouseover="this.stop()" onmouseout="this.start()">Lorem ipsum dolor sit amet,
+                                    consectetur adipisicing elit. Culpa, sequi deserunt sunt excepturi facere
+                                    repellendus suscipit autem eos aperiam asperiores quod aliquam maxime velit
+                                    provident nostrum fuga beatae? Deserunt, impedit.</marquee>
+                            </article>
+                            <article class="flex space-x-4 bg-secondary-700 bg-striped bg-size-[10px_10px] p-4">
+                                <svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M9 17v-13h10v13" />
+                                    <path d="M9 8h10" />
+                                </svg>
+                                <marquee onmouseover="this.stop()" onmouseout="this.start()">Lorem ipsum dolor sit amet,
+                                    consectetur adipisicing elit. Culpa, sequi deserunt sunt excepturi facere
+                                    repellendus suscipit autem eos aperiam asperiores quod aliquam maxime velit
+                                    provident nostrum fuga beatae? Deserunt, impedit.</marquee>
+                            </article>
+                            <article class="flex space-x-4 bg-secondary-700 bg-striped bg-size-[10px_10px] p-4">
+                                <svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M9 17v-13h10v13" />
+                                    <path d="M9 8h10" />
+                                </svg>
+                                <marquee onmouseover="this.stop()" onmouseout="this.start()">Lorem ipsum dolor sit amet,
+                                    consectetur adipisicing elit. Culpa, sequi deserunt sunt excepturi facere
+                                    repellendus suscipit autem eos aperiam asperiores quod aliquam maxime velit
+                                    provident nostrum fuga beatae? Deserunt, impedit.</marquee>
+                            </article>
+                            <article class="flex space-x-4 bg-secondary-700 bg-striped bg-size-[10px_10px] p-4">
+                                <svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M9 17v-13h10v13" />
+                                    <path d="M9 8h10" />
+                                </svg>
+                                <marquee onmouseover="this.stop()" onmouseout="this.start()">Lorem ipsum dolor sit amet,
+                                    consectetur adipisicing elit. Culpa, sequi deserunt sunt excepturi facere
+                                    repellendus suscipit autem eos aperiam asperiores quod aliquam maxime velit
+                                    provident nostrum fuga beatae? Deserunt, impedit.</marquee>
+                            </article>
+                            <article class="flex space-x-4 bg-secondary-700 bg-striped bg-size-[10px_10px] p-4">
+                                <svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M9 17v-13h10v13" />
+                                    <path d="M9 8h10" />
+                                </svg>
+                                <marquee onmouseover="this.stop()" onmouseout="this.start()">Lorem ipsum dolor sit amet,
+                                    consectetur adipisicing elit. Culpa, sequi deserunt sunt excepturi facere
+                                    repellendus suscipit autem eos aperiam asperiores quod aliquam maxime velit
+                                    provident nostrum fuga beatae? Deserunt, impedit.</marquee>
+                            </article>
+                            <article class="flex space-x-4 bg-secondary-700 bg-striped bg-size-[10px_10px] p-4">
+                                <svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                                    <path d="M9 17v-13h10v13" />
+                                    <path d="M9 8h10" />
+                                </svg>
+                                <marquee onmouseover="this.stop()" onmouseout="this.start()">Lorem ipsum dolor sit amet,
+                                    consectetur adipisicing elit. Culpa, sequi deserunt sunt excepturi facere
+                                    repellendus suscipit autem eos aperiam asperiores quod aliquam maxime velit
+                                    provident nostrum fuga beatae? Deserunt, impedit.</marquee>
+                            </article>
+                        </div>
+                    </section>
+                </details>
+                <details class="details-config group">
+                    <summary>
+                        <span>
+                            <svg class="inline text-secondary-800" xmlns="http://www.w3.org/2000/svg" width="24"
+                                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M4 10a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                <path d="M6 4v4" />
+                                <path d="M6 12v8" />
+                                <path d="M13.199 14.399a2 2 0 1 0 -1.199 3.601" />
+                                <path d="M12 4v10" />
+                                <path d="M12 18v2" />
+                                <path d="M16 7a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                <path d="M18 4v1" />
+                                <path d="M18 9v2.5" />
+                                <path d="M17.001 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                <path d="M19.001 15.5v1.5" />
+                                <path d="M19.001 21v1.5" />
+                                <path d="M22.032 17.25l-1.299 .75" />
+                                <path d="M17.27 20l-1.3 .75" />
+                                <path d="M15.97 17.25l1.3 .75" />
+                                <path d="M20.733 20l1.3 .75" />
+                            </svg>
+                            Opciones
+                        </span>
+                        <svg class="transition-transform duration-100 group-open:rotate-180" fill="none" height="24"
+                            shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24">
+                            <path d="M6 9l6 6 6-6"></path>
+                        </svg>
+                    </summary>
+                </details>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+        const dropOrigin = document.getElementById('drop-origin');
+        const dropZone = document.getElementById('drop-zone');
+        const detailsDrop = document.getElementById('details-drop');
+
+        new Sortable(dropOrigin, {
+            group: {
+                name: 'shared',
+                pull: 'clone',
+                put: false
+            },
+            animation: 100,
+            onStart: function () {
+                detailsDrop.open = true;
+            },
+        });
+        new Sortable(dropZone, {
+            group: {
+                name: 'shared',
+                pull: true,
+                put: true
+            },
+            animation: 100
+        });
+    </script>
+</body>
+
+</html>
